@@ -1,0 +1,42 @@
+'use strict';
+/* CARIAN ID DELIMA v2.0
+   Carian dibuat di pelayan (/api/carian). Pelayar menerima satu rekod sahaja, tanpa kata laluan. */
+const $ = (id) => document.getElementById(id);
+const papar = (id, ya) => $(id).classList.toggle('hidden', !ya);
+
+$('searchForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('searchBtn');
+    papar('errorState', false);
+    papar('resultState', false);
+    papar('loadingState', true);
+    btn.disabled = true;
+    try {
+        const res = await fetch('/api/carian', {
+            method: 'POST',
+            body: JSON.stringify({ ic: $('icInput').value })
+        });
+        const j = await res.json();
+        if (!res.ok) throw new Error(j.ralat);
+        $('resNama').textContent = j.nama || '-';
+        $('resTahun').textContent = j.tahun || '-';
+        $('resKelas').textContent = j.kelas || '-';
+        $('resEmail').textContent = j.emel || '-';
+        papar('resultState', true);
+    } catch (err) {
+        $('errorMessage').textContent = err instanceof TypeError || err instanceof SyntaxError
+            ? 'Pelayan tidak dapat dicapai. Semak sambungan internet.' : err.message;
+        papar('errorState', true);
+    } finally {
+        papar('loadingState', false);
+        btn.disabled = false;
+    }
+});
+
+$('copyBtn').addEventListener('click', async () => {
+    try {
+        await navigator.clipboard.writeText($('resEmail').textContent);
+        papar('copyAlert', true);
+        setTimeout(() => papar('copyAlert', false), 2500);
+    } catch (e) { /* pengguna masih boleh memilih teks sendiri */ }
+});
