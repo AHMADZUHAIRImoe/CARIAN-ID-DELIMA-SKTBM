@@ -1,7 +1,7 @@
 'use strict';
 /* CARIAN ID DELIMA
    Carian dibuat di pelayan (/api/carian). Pelayar menerima satu rekod sahaja bagi setiap carian. */
-const VERSI = '2.3'; // naik sendiri selepas setiap perubahan pada main (.github/workflows/versi.yml)
+const VERSI = '2.4'; // naik sendiri selepas setiap perubahan pada main (.github/workflows/versi.yml)
 const $ = (id) => document.getElementById(id);
 const papar = (id, ya) => $(id).classList.toggle('hidden', !ya);
 
