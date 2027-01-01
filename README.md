@@ -1,13 +1,15 @@
 # Carian ID DELIMa SKTBM
 
-Murid memasukkan No. IC dan mendapat ID DELIMa sendiri. Kata laluan tidak dipaparkan.
+Murid memasukkan No. IC dan mendapat ID DELIMa serta kata laluan sendiri.
+
+**Risiko yang diterima:** sesiapa yang ada IC murid boleh melihat kata laluannya. Galakkan murid menukar kata laluan selepas log masuk kali pertama.
 
 ## Fail
 
 | Fail | Kegunaan |
 |---|---|
 | `index.html`, `script.js` | Borang carian dan paparan |
-| `functions/api/carian.js` | Carian di pelayan, had 30 carian gagal setiap 15 minit |
+| `functions/api/carian.js` | Carian di pelayan, had carian gagal bagi satu alamat internet: 25 setiap 15 minit, 150 sehari |
 | `pelayan/Kod.gs` | Salinan kod Apps Script tanpa kunci sebenar |
 
 ## Pemasangan

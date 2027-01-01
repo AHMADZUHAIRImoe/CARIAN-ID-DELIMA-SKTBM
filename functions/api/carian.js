@@ -1,9 +1,13 @@
 // Cloudflare Pages Function: /api/carian
-// Menerima satu No. IC dan memulangkan satu rekod TANPA kata laluan.
+// Menerima satu No. IC dan memulangkan satu rekod sahaja, termasuk kata laluan DELIMa.
+// Sesiapa yang ada IC murid boleh melihat kata laluannya, jadi had cubaan di bawah penting untuk menghalang tekaan IC.
 // Secret di Cloudflare: DELIMA_URL (pautan Apps Script /exec), DELIMA_KUNCI (nilai KUNCI dalam Apps Script).
 // Ikatan KV: CUBAAN (kiraan carian yang gagal).
-const HAD_GAGAL = 30;      // satu makmal berkongsi satu alamat internet
-const TEMPOH_SEKAT = 900;  // saat
+// Had carian gagal bagi satu alamat internet (satu makmal berkongsi satu alamat)
+const HAD = [
+    { nama: 'gagal', had: 25, saat: 900, mesej: 'Terlalu banyak carian gagal. Cuba semula selepas 15 minit.' },
+    { nama: 'harian', had: 150, saat: 86400, mesej: 'Terlalu banyak carian gagal hari ini. Hubungi guru kelas atau cuba esok.' }
+];
 
 const jawab = (status, isi) => new Response(JSON.stringify(isi), {
     status,
@@ -18,9 +22,11 @@ export async function onRequestPost({ request, env }) {
     try { ic = String(JSON.parse(await request.text()).ic || '').replace(/\D/g, ''); } catch (e) { /* ditolak di bawah */ }
     if (ic.length !== 12) return jawab(400, { ralat: 'No. IC mesti 12 digit.' });
 
-    const alamat = 'gagal:' + (request.headers.get('CF-Connecting-IP') || '-');
-    const gagal = Number(await env.CUBAAN.get(alamat)) || 0;
-    if (gagal >= HAD_GAGAL) return jawab(429, { ralat: 'Terlalu banyak carian gagal. Cuba semula selepas 15 minit.' });
+    const alamat = request.headers.get('CF-Connecting-IP') || '-';
+    const kunciKV = (h) => `${h.nama}:${alamat}`;
+    const kiraan = await Promise.all(HAD.map(async (h) => Number(await env.CUBAAN.get(kunciKV(h))) || 0));
+    const sekat = HAD.findLast((h, i) => kiraan[i] >= h.had);
+    if (sekat) return jawab(429, { ralat: sekat.mesej });
 
     try {
         const r = await fetch(env.DELIMA_URL, {
@@ -31,12 +37,11 @@ export async function onRequestPost({ request, env }) {
         const j = JSON.parse(await r.text());
         if (!j.ok) return jawab(502, { ralat: 'Pangkalan data menolak permintaan. Hubungi pentadbir sistem.' });
         if (!j.murid) {
-            await env.CUBAAN.put(alamat, String(gagal + 1), { expirationTtl: TEMPOH_SEKAT });
+            await Promise.all(HAD.map((h, i) => env.CUBAAN.put(kunciKV(h), String(kiraan[i] + 1), { expirationTtl: h.saat })));
             return jawab(404, { ralat: 'Rekod tidak dijumpai.' });
         }
-        // Senarai medan ditetapkan di sini supaya kata laluan tidak boleh terlepas
-        const { nama, tahun, kelas, emel } = j.murid;
-        return jawab(200, { nama, tahun, kelas, emel });
+        const { nama, tahun, kelas, emel, laluan } = j.murid;
+        return jawab(200, { nama, tahun, kelas, emel, laluan });
     } catch (e) {
         return jawab(502, { ralat: 'Pangkalan data tidak dapat dicapai. Cuba sebentar lagi.' });
     }

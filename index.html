@@ -38,7 +38,7 @@
         
         <!-- Header Section -->
         <div class="bg-blue-600 p-6 text-center relative">
-            <div class="absolute top-4 right-4 text-white/60 text-[10px] font-mono font-semibold bg-black/5 px-2 py-1 rounded-lg">v2.0</div>
+            <div class="absolute top-4 right-4 text-white/60 text-[10px] font-mono font-semibold bg-black/5 px-2 py-1 rounded-lg">v2.1</div>
 
             <!-- Logo sekolah dengan format CDN lh3 baru dan pembungkus bulat kemas -->
             <div class="inline-flex items-center justify-center w-24 h-24 bg-white rounded-full mb-4 shadow-md p-1 overflow-hidden">
@@ -135,7 +135,18 @@
                             </div>
                         </div>
 
-                        <p class="text-xs text-gray-600">Terlupa kata laluan? Hubungi guru kelas atau admin DELIMa sekolah.</p>
+                        <!-- Kata laluan -->
+                        <div>
+                            <span class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Kata Laluan</span>
+                            <div class="flex items-center justify-between text-sm bg-white p-2.5 rounded-lg border border-gray-100">
+                                <span class="font-medium text-gray-900 tracking-wider break-all" id="resLaluan">-</span>
+                                <div class="flex space-x-2" id="laluanBtns">
+                                    <button id="togolBtn" type="button" class="text-gray-400 hover:text-gray-600 p-1" aria-label="Papar kata laluan"><i class="fa-regular fa-eye"></i></button>
+                                    <button id="copyLaluanBtn" type="button" class="text-gray-400 hover:text-blue-600 p-1" aria-label="Salin kata laluan"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600">Jangan kongsi kata laluan dengan orang lain. Tidak berjaya log masuk? Hubungi guru kelas.</p>
                     </div>
 
                     <!-- Copy Alert Notification -->

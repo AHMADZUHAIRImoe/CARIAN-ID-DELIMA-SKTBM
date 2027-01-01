@@ -5,7 +5,7 @@
  * 2. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Salin pautan /exec.
  * Kunci dijana sendiri dan disimpan dalam Script Properties, bukan dalam kod ini.
  * Kunci terdedah: jalankan "tukarKunci", kemudian kemas kini DELIMA_KUNCI di Cloudflare.
- * Sheet kekal peribadi: JANGAN guna "Publish to web". Lajur Password tidak pernah dihantar.
+ * Sheet kekal peribadi: JANGAN guna "Publish to web". Hanya satu rekod dihantar bagi setiap carian.
  * @OnlyCurrentDoc
  */
 var NAMA_TAB = 'ID DELIMA MURID & IC';
@@ -52,7 +52,7 @@ function cari_(ic) {
   var ambil = function (b, nama) { var i = T.indexOf(nama); return i < 0 ? '' : String(b[i]).trim(); };
   for (var i = 1; i < D.length; i++) {
     if (ic_(ambil(D[i], 'ic')) === ic) {
-      return { nama: ambil(D[i], 'nama'), tahun: ambil(D[i], 'tahun'), kelas: ambil(D[i], 'kelas'), emel: ambil(D[i], 'emel') };
+      return { nama: ambil(D[i], 'nama'), tahun: ambil(D[i], 'tahun'), kelas: ambil(D[i], 'kelas'), emel: ambil(D[i], 'emel'), laluan: ambil(D[i], 'password') };
     }
   }
   return null;

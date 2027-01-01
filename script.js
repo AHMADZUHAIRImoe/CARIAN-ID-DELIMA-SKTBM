@@ -1,8 +1,17 @@
 'use strict';
-/* CARIAN ID DELIMA v2.0
-   Carian dibuat di pelayan (/api/carian). Pelayar menerima satu rekod sahaja, tanpa kata laluan. */
+/* CARIAN ID DELIMA v2.1
+   Carian dibuat di pelayan (/api/carian). Pelayar menerima satu rekod sahaja. */
 const $ = (id) => document.getElementById(id);
 const papar = (id, ya) => $(id).classList.toggle('hidden', !ya);
+
+let laluan = '';
+function paparLaluan(nampak) {
+    $('resLaluan').textContent = !laluan ? 'Hubungi guru kelas' : nampak ? laluan : '••••••••';
+    papar('laluanBtns', !!laluan);
+    $('togolBtn').innerHTML = `<i class="fa-regular fa-eye${nampak ? '-slash' : ''}"></i>`;
+    $('togolBtn').setAttribute('aria-label', nampak ? 'Sembunyi kata laluan' : 'Papar kata laluan');
+}
+$('togolBtn').addEventListener('click', () => paparLaluan($('resLaluan').textContent !== laluan));
 
 $('searchForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -11,6 +20,7 @@ $('searchForm').addEventListener('submit', async (e) => {
     papar('resultState', false);
     papar('loadingState', true);
     btn.disabled = true;
+    laluan = '';
     try {
         const res = await fetch('/api/carian', {
             method: 'POST',
@@ -22,6 +32,8 @@ $('searchForm').addEventListener('submit', async (e) => {
         $('resTahun').textContent = j.tahun || '-';
         $('resKelas').textContent = j.kelas || '-';
         $('resEmail').textContent = j.emel || '-';
+        laluan = j.laluan || '';
+        paparLaluan(false);
         papar('resultState', true);
     } catch (err) {
         $('errorMessage').textContent = err instanceof TypeError || err instanceof SyntaxError
@@ -33,10 +45,12 @@ $('searchForm').addEventListener('submit', async (e) => {
     }
 });
 
-$('copyBtn').addEventListener('click', async () => {
+async function salin(teks) {
     try {
-        await navigator.clipboard.writeText($('resEmail').textContent);
+        await navigator.clipboard.writeText(teks);
         papar('copyAlert', true);
         setTimeout(() => papar('copyAlert', false), 2500);
     } catch (e) { /* pengguna masih boleh memilih teks sendiri */ }
-});
+}
+$('copyBtn').addEventListener('click', () => salin($('resEmail').textContent));
+$('copyLaluanBtn').addEventListener('click', () => salin(laluan));
