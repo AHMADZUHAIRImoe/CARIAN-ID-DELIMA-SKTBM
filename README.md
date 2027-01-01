@@ -13,9 +13,9 @@ Murid memasukkan No. IC dan mendapat ID DELIMa sendiri. Kata laluan tidak dipapa
 ## Pemasangan
 
 1. Google Sheet "ID DELIMA (DATA GITHUB)": File > Share > Publish to web > **Stop publishing**.
-2. Extensions > Apps Script: tampal `pelayan/Kod.gs`, tukar `KUNCI`, Deploy sebagai Web app (Execute as: Me, Who has access: Anyone).
-3. Cloudflare > projek `carian-id-delima-sktbm` > Settings (Production): secret `DELIMA_URL` (pautan `/exec`) dan `DELIMA_KUNCI`, serta ikatan KV `CUBAAN`.
-4. Gabungkan cabang `v2-selamat` ke `main`.
+2. Extensions > Apps Script: tampal `pelayan/Kod.gs`, jalankan fungsi `sediakan` dan salin KUNCI daripada Execution log. Kemudian Deploy sebagai Web app (Execute as: Me, Who has access: Anyone).
+3. Cloudflare > projek `carian-id-delima-sktbm` > Settings (Production): secret `DELIMA_URL` (pautan `/exec`) dan `DELIMA_KUNCI`, serta ikatan KV `CUBAAN` (sudah ditetapkan).
+4. Deployments > Retry deployment supaya secret berkuat kuasa.
 
 ## Peraturan keselamatan
 

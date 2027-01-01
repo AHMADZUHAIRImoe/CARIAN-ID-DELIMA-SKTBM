@@ -1,12 +1,28 @@
 /**
  * CARIAN ID DELIMA - PELAYAN DATA
  * Dipasang dalam Google Sheet "ID DELIMA (DATA GITHUB)" (Extensions > Apps Script).
- * Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
+ * 1. Pilih fungsi "sediakan" dan tekan Run. Salin KUNCI yang keluar dalam Execution log.
+ * 2. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Salin pautan /exec.
+ * Kunci dijana sendiri dan disimpan dalam Script Properties, bukan dalam kod ini.
+ * Kunci terdedah: jalankan "tukarKunci", kemudian kemas kini DELIMA_KUNCI di Cloudflare.
  * Sheet kekal peribadi: JANGAN guna "Publish to web". Lajur Password tidak pernah dihantar.
  * @OnlyCurrentDoc
  */
-var KUNCI = 'GANTI_DENGAN_KOD_RAWAK_SENDIRI'; // sekurang-kurangnya 20 aksara; sama dengan DELIMA_KUNCI di Cloudflare
 var NAMA_TAB = 'ID DELIMA MURID & IC';
+
+/** Jalankan sekali semasa pemasangan: semak Sheet dan papar kunci */
+function sediakan() {
+  var D = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NAMA_TAB);
+  if (!D) throw new Error('Tab "' + NAMA_TAB + '" tidak dijumpai.');
+  var simpanan = PropertiesService.getScriptProperties();
+  if (!simpanan.getProperty('KUNCI')) simpanan.setProperty('KUNCI', Utilities.getUuid() + Utilities.getUuid());
+  Logger.log('Rekod: ' + (D.getLastRow() - 1));
+  Logger.log('KUNCI: ' + simpanan.getProperty('KUNCI'));
+}
+function tukarKunci() {
+  PropertiesService.getScriptProperties().deleteProperty('KUNCI');
+  sediakan();
+}
 
 function doGet() { return ContentService.createTextOutput('Pelayan Carian ID DELIMa aktif.'); }
 
@@ -14,7 +30,8 @@ function doPost(e) {
   var hasil;
   try {
     var p = JSON.parse(e.postData.contents);
-    if (KUNCI.indexOf('GANTI_') === 0 || p.kunci !== KUNCI) hasil = { ok: false, ralat: 'Kunci tidak sah.' };
+    var kunci = PropertiesService.getScriptProperties().getProperty('KUNCI');
+    if (!kunci || p.kunci !== kunci) hasil = { ok: false, ralat: 'Kunci tidak sah.' };
     else hasil = { ok: true, murid: cari_(String(p.ic || '')) };
   } catch (x) {
     hasil = { ok: false, ralat: 'Ralat pelayan.' };
