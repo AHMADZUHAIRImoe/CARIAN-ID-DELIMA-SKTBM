@@ -19,6 +19,14 @@ Murid memasukkan No. IC dan mendapat ID DELIMa serta kata laluan sendiri.
 3. Cloudflare > projek `carian-id-delima-sktbm` > Settings (Production): secret `DELIMA_URL` (pautan `/exec`) dan `DELIMA_KUNCI`, serta ikatan KV `CUBAAN` (sudah ditetapkan).
 4. Deployments > Retry deployment supaya secret berkuat kuasa.
 
+## Versi
+
+Setiap kali perubahan diterbitkan, tukar `VERSI` di bahagian atas `script.js` dan tambah satu baris di bawah. Tahun pada footer berubah sendiri.
+
+- **v2.2** (2 Januari 2027): versi dan Unit ICT dipindahkan ke footer.
+- **v2.1** (2 Januari 2027): kata laluan dipaparkan semula, had carian gagal.
+- **v2.0** (2 Januari 2027): carian di pelayan, pautan CSV dibuang.
+
 ## Peraturan keselamatan
 
 Repo ini umum. Jangan muat naik pautan Sheet, kunci, atau data murid. Sejarah repo masih mengandungi pautan CSV lama, jadi langkah 1 wajib.

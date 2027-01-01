@@ -1,6 +1,7 @@
 'use strict';
-/* CARIAN ID DELIMA v2.1
+/* CARIAN ID DELIMA
    Carian dibuat di pelayan (/api/carian). Pelayar menerima satu rekod sahaja. */
+const VERSI = 'v2.2'; // tukar setiap kali perubahan diterbitkan; dipaparkan di footer
 const $ = (id) => document.getElementById(id);
 const papar = (id, ya) => $(id).classList.toggle('hidden', !ya);
 
@@ -12,6 +13,9 @@ function paparLaluan(nampak) {
     $('togolBtn').setAttribute('aria-label', nampak ? 'Sembunyi kata laluan' : 'Papar kata laluan');
 }
 $('togolBtn').addEventListener('click', () => paparLaluan($('resLaluan').textContent !== laluan));
+
+$('versi').textContent = VERSI;
+$('tahunKini').textContent = new Date().getFullYear(); // berubah sendiri setiap Januari
 
 $('searchForm').addEventListener('submit', async (e) => {
     e.preventDefault();
