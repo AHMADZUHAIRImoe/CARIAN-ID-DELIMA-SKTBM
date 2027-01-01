@@ -21,8 +21,7 @@ Murid memasukkan No. IC dan mendapat ID DELIMa serta kata laluan sendiri.
 
 ## Versi
 
-Setiap kali perubahan diterbitkan, tukar `VERSI` di bahagian atas `script.js` dan tambah satu baris di bawah. Tahun pada footer berubah sendiri.
-
+- **v2.3** (2 Januari 2027): nombor versi naik sendiri.
 - **v2.2** (2 Januari 2027): versi dan Unit ICT dipindahkan ke footer.
 - **v2.1** (2 Januari 2027): kata laluan dipaparkan semula, had carian gagal.
 - **v2.0** (2 Januari 2027): carian di pelayan, pautan CSV dibuang.
@@ -32,3 +31,9 @@ Setiap kali perubahan diterbitkan, tukar `VERSI` di bahagian atas `script.js` da
 Repo ini umum. Jangan muat naik pautan Sheet, kunci, atau data murid. Sejarah repo masih mengandungi pautan CSV lama, jadi langkah 1 wajib.
 
 Senarai penuh untuk guru: guna sistem Carian Maklumat Murid (log masuk diperlukan).
+
+## Versi pada footer
+
+- Tahun berubah sendiri setiap Januari.
+- Nombor versi (`VERSI` dalam `script.js`) naik sendiri apabila fail laman di cabang `main` berubah. Perubahan README tidak dikira.
+- Untuk versi besar, tukar `VERSI` sendiri. Semak tab **Actions** di GitHub jika versi tidak naik.

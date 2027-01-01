@@ -1,7 +1,7 @@
 'use strict';
 /* CARIAN ID DELIMA
    Carian dibuat di pelayan (/api/carian). Pelayar menerima satu rekod sahaja. */
-const VERSI = 'v2.2'; // tukar setiap kali perubahan diterbitkan; dipaparkan di footer
+const VERSI = '2.3'; // naik sendiri selepas setiap perubahan pada main (.github/workflows/versi.yml)
 const $ = (id) => document.getElementById(id);
 const papar = (id, ya) => $(id).classList.toggle('hidden', !ya);
 
@@ -14,7 +14,7 @@ function paparLaluan(nampak) {
 }
 $('togolBtn').addEventListener('click', () => paparLaluan($('resLaluan').textContent !== laluan));
 
-$('versi').textContent = VERSI;
+$('versi').textContent = 'v' + VERSI;
 $('tahunKini').textContent = new Date().getFullYear(); // berubah sendiri setiap Januari
 
 $('searchForm').addEventListener('submit', async (e) => {
